@@ -1,7 +1,7 @@
 param (
     [string]$Path = "."
 )
-
+#Change the following line to exclude folders. In this example, "node_modules", ".git" and ".github" are excluded.
 $excludeDirs = @("node_modules", ".git", ".github")
 
 Get-ChildItem -Path $Path -Recurse -Force -ErrorAction SilentlyContinue |
@@ -16,3 +16,4 @@ Where-Object {
     )
 } |
 Select-Object -ExpandProperty FullName
+
